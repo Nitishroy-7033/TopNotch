@@ -7,9 +7,9 @@
 **A smart notch for Windows 11.**
 Music, timers, clipboard, AI coding sessions, Git, a file tray and quick PC controls, all hiding at the top of your screen.
 
-[![Download for Windows](https://img.shields.io/badge/Download-Windows%2010%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Nitishroy-7033/TopNotch/raw/main/website/public/TopNotch-Setup.exe)
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%2010%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://nitishroy-7033.github.io/TopNotch/TopNotch-Setup.exe)
 
-[🌐 Visit the website](https://nitishroy-7033.github.io/TopNotch/)
+**[🌐 Website](https://nitishroy-7033.github.io/TopNotch/)** · **[📦 All releases](https://github.com/Nitishroy-7033/TopNotch/releases)**
 
 ![Version](https://img.shields.io/badge/version-1.1.0-blue)
 ![Size](https://img.shields.io/badge/size-222%20KB-green)
@@ -24,7 +24,7 @@ Music, timers, clipboard, AI coding sessions, Git, a file tray and quick PC cont
 
 ## Download
 
-1. Download **[TopNotch-Setup.exe](https://github.com/Nitishroy-7033/TopNotch/raw/main/website/public/TopNotch-Setup.exe)** (222 KB).
+1. Download **[TopNotch-Setup.exe](https://nitishroy-7033.github.io/TopNotch/TopNotch-Setup.exe)** (222 KB).
 2. Open it and choose **Yes**.
 3. Move your mouse to the top middle of the screen.
 
