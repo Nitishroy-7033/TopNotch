@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>TopNotch</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>TopNotch</AssemblyTitle>
+    <Version>1.1.0</Version>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <WinMdDir>$(WINDIR)\System32\WinMetadata</WinMdDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Runtime" />
+    <Reference Include="System.Runtime.WindowsRuntime" />
+    <Reference Include="System.Runtime.InteropServices.WindowsRuntime" />
+    <Reference Include="Windows.Foundation"><HintPath>$(WinMdDir)\Windows.Foundation.winmd</HintPath><Private>false</Private></Reference>
+    <Reference Include="Windows.Devices"><HintPath>$(WinMdDir)\Windows.Devices.winmd</HintPath><Private>false</Private></Reference>
+    <Reference Include="Windows.Media"><HintPath>$(WinMdDir)\Windows.Media.winmd</HintPath><Private>false</Private></Reference>
+    <Reference Include="Windows.Storage"><HintPath>$(WinMdDir)\Windows.Storage.winmd</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

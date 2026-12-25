@@ -1,0 +1,17 @@
+<Project>
+  <!-- Targets the .NET Framework 4.8 that is part of Windows 11, using the DLLs in the Windows
+       folder as references, so no targeting pack or package is needed. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <FrameworkDir>$(WINDIR)\Microsoft.NET\Framework64\v4.0.30319</FrameworkDir>
+    <FrameworkPathOverride>$(FrameworkDir)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <AssemblySearchPaths>{HintPathFromItem};{RawFileName};$(FrameworkDir);$(FrameworkDir)\WPF</AssemblySearchPaths>
+  </PropertyGroup>
+</Project>

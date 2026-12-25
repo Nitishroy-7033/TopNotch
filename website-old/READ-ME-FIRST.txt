@@ -1,0 +1,13 @@
+TOPNOTCH
+
+1. Move this folder to a place where it can stay, for example Documents.
+2. Double-click TopNotch.exe. A small black notch appears at the top of the screen.
+3. Move the mouse over it to open it.
+
+Windows may say "Windows protected your PC", because the app has no paid certificate.
+If you trust where you got it, choose "More info", then "Run anyway".
+
+To close it: open the notch, choose the gear, System, "Quit TopNotch".
+To remove it: turn off "Start with Windows" in the same place, quit, then delete this folder.
+
+Needs Windows 11. Nothing else has to be installed.

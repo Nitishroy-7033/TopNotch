@@ -1,0 +1,67 @@
+<Window x:Class="TopNotch.Shell.NotchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:robot="clr-namespace:TopNotch.Robot"
+        Title="TopNotch" Width="720" Height="240" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
+        Background="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False" WindowStartupLocation="Manual"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" Foreground="{DynamicResource Text}" UseLayoutRounding="True">
+  <!-- The window never changes size. Only Notch does. Empty pixels let clicks through to the app below. -->
+  <Grid x:Name="Notch" AllowDrop="True" Width="248" Height="34" HorizontalAlignment="Center" VerticalAlignment="Top">
+    <Grid x:Name="Backdrop">
+    <!-- Drawn as if the notch hangs from the top. The code turns Backdrop to the edge in use. -->
+    <Path x:Name="EarLeft" Data="M12,0 L0,0 A12,12 0 0 1 12,12 Z" Fill="{DynamicResource Ink}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-11.5,0,0,0" IsHitTestVisible="False"/>
+    <Path x:Name="EarRight" Data="M0,0 L12,0 A12,12 0 0 0 0,12 Z" Fill="{DynamicResource Ink}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,-11.5,0" IsHitTestVisible="False"/>
+    <Border x:Name="Back" Background="{DynamicResource Ink}" CornerRadius="0,0,16,16"/>
+    </Grid>
+    <Grid ClipToBounds="True">
+      <Button x:Name="Small" Style="{StaticResource Flat}" HorizontalContentAlignment="Stretch" AutomationProperties.Name="Open notch" Click="OnSmallClick">
+        <Grid Width="248" Height="34">
+          <Canvas>
+            <Grid>
+              <Grid.RenderTransform>
+                <TransformGroup><ScaleTransform x:Name="BotScale" CenterX="32" CenterY="25" ScaleX=".82" ScaleY=".82"/><TranslateTransform x:Name="BotMove" X="4" Y="-8"/></TransformGroup>
+              </Grid.RenderTransform>
+              <robot:RobotView x:Name="SmallBot"/>
+            </Grid>
+          </Canvas>
+          <TextBlock x:Name="Time" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock.RenderTransform><TranslateTransform x:Name="TimeMove"/></TextBlock.RenderTransform>
+          </TextBlock>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,14,0">
+            <TextBlock x:Name="MutedMic" Style="{StaticResource Icon}" FontSize="14" Text="&#xEC54;" Foreground="{DynamicResource Bad}" Margin="0,0,6,0" Visibility="Collapsed" AutomationProperties.Name="Microphone is muted"/>
+            <TextBlock x:Name="SmallTimer" Style="{StaticResource DimText}" VerticalAlignment="Center"/>
+            <Ellipse x:Name="AiDot" Width="8" Height="8" Margin="6,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Grid>
+      </Button>
+      <Button x:Name="Toast" Style="{StaticResource Flat}" Visibility="Collapsed" HorizontalContentAlignment="Stretch" Click="OnToastClick">
+        <Grid Width="430" Height="58">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Viewbox x:Name="ToastBotBox" Height="48" Margin="18,0,12,0"><robot:RobotView x:Name="ToastBot"/></Viewbox>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock x:Name="ToastTitle" Style="{StaticResource Cut}" FontWeight="SemiBold"/>
+            <TextBlock x:Name="ToastText" Style="{StaticResource DimText}"/>
+          </StackPanel>
+          <TextBlock Grid.Column="2" Style="{StaticResource Icon}" Foreground="{DynamicResource Dim}" Text="&#xE76C;" Margin="12,0,18,0"/>
+        </Grid>
+      </Button>
+      <Grid x:Name="Panel" Width="680" Height="226" Visibility="Collapsed" Background="Transparent">
+        <Grid Margin="12,8,12,12">
+          <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition/></Grid.RowDefinitions>
+          <DockPanel x:Name="TabBar" LastChildFill="False" Background="Transparent">
+            <StackPanel x:Name="TabList" Orientation="Horizontal"/>
+            <RadioButton x:Name="GearTab" Style="{StaticResource Tab}" DockPanel.Dock="Right" VerticalAlignment="Top"/>
+            <Button Style="{StaticResource Flat}" x:Name="TabBotButton" DockPanel.Dock="Right" Width="50" ToolTip="Play with the robot" AutomationProperties.Name="Play with the robot" Click="OnTabBotClick">
+              <Canvas Width="37" Height="31" ClipToBounds="True">
+                <robot:RobotView x:Name="TabBot"><robot:RobotView.RenderTransform><TransformGroup><TranslateTransform X="-4" Y="1"/><ScaleTransform ScaleX=".66" ScaleY=".66"/></TransformGroup></robot:RobotView.RenderTransform></robot:RobotView>
+              </Canvas>
+            </Button>
+          </DockPanel>
+          <Grid x:Name="Viewport" Grid.Row="1" Margin="0,8,0,0" ClipToBounds="True" Background="Transparent">
+            <Canvas><StackPanel x:Name="Track" Orientation="Horizontal"><StackPanel.RenderTransform><TranslateTransform x:Name="Slide"/></StackPanel.RenderTransform></StackPanel></Canvas>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
