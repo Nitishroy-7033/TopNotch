@@ -1,64 +1,87 @@
-<img src="website/public/logo.svg" width="72" alt="TopNotch logo">
+<div align="center">
+
+<img src="website/public/logo.svg" width="96" alt="TopNotch logo">
 
 # TopNotch
 
-A notch for Windows 11 with a small robot, music, timer and focus sessions, clipboard, AI coding
-sessions, Git status, local servers, a file tray, calls and quick controls for the PC.
+**A smart notch for Windows 11.**
+Music, timers, clipboard, AI coding sessions, Git, a file tray and quick PC controls, all hiding at the top of your screen.
 
-## Run
+[![Download for Windows](https://img.shields.io/badge/Download-Windows%2010%20%2F%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Nitishroy-7033/TopNotch/raw/main/website/public/TopNotch-Setup.exe)
 
-Double-click `app\TopNotch.exe`. Nothing needs to be installed. To close it, open the notch and
-choose Settings (gear), then "Quit TopNotch".
+[🌐 Visit the website](https://nitishroy-7033.github.io/TopNotch/)
 
-- Hover the notch to open it. Move away to close it.
-- Change section with the icons, by dragging sideways, or with the mouse wheel. On Clipboard,
-  AI sessions, Calls and Settings the wheel scrolls the list.
-- On Home, the pencil adds and removes widgets (up to three).
-- **AI sessions:** click one to go to it. Claude desktop chats open exactly. Other tools bring their
-  terminal or editor window to the front when it can be found.
-- **Git:** branch and changes for the projects of your AI sessions. Click to open the folder. Read only.
-- **Servers:** local development servers with Open and Stop. Stop asks once more before it ends the program.
-- **File tray:** drop files on the notch, then drag them into another app. It keeps only the paths. Your files stay where they are.
-- **Focus** (in Timer): four rounds of 25 minutes with 5-minute breaks, unless you change them. Other alerts wait until the break.
-  Change the lengths and rounds in Settings, Timer.
-- **Controls:** one press each. There is also a Controls widget for Home.
-  - Microphone mutes every microphone in Windows. A red icon stays in the small notch while it is muted. A call app may still show you as unmuted.
-  - Keep awake stops sleep until you turn it off or quit the notch. The screen may still turn off, and closing the lid still works as usual.
-  - Wi-Fi and Bluetooth ask once more before they turn off. Bluetooth off also cuts a Bluetooth mouse, keyboard or headset.
-  - Volume, brightness of the built-in screen, Lock and Screen off.
-  - Mute stays as it is when the notch closes. Turn it off again here or in Windows Settings.
-- **Settings** (gear): every choice works at once.
-  - Look: theme, accent color, size, clear background, robot color, clock and date.
-  - Place: position (top, bottom, left or right edge, and the four screen corners), screen, how round the corners are
-    and which ones. The notch opens away from its edge. At the bottom it sits on the taskbar.
-  - Behavior: open with hover or click, hover time, robot, auto-hide, and full-screen apps (thin line, hide, or keep showing).
-    The thin line becomes the notch again when the mouse comes to it.
-  - Tabs: hide sections you do not use. Alerts: which ones, how long, sound. Timer: focus lengths and rounds.
-  - System: start with Windows, reset, quit.
-- Settings are saved in `settings.json` beside the exe. Errors go to `errors.log` there, without content.
+![Version](https://img.shields.io/badge/version-1.1.0-blue)
+![Size](https://img.shields.io/badge/size-222%20KB-green)
+![No admin](https://img.shields.io/badge/admin-not%20needed-success)
+![Offline](https://img.shields.io/badge/network-none-lightgrey)
 
-## Build and test
+<img src="docs/screenshots/open-Home.png" width="720" alt="TopNotch home screen">
 
-`build.ps1` creates `app\TopNotch.exe`. It needs the .NET SDK but downloads nothing.
+</div>
 
-    dotnet build tests -c Release
-    tests\bin\Release\net48\TopNotch.Tests.exe
-    tests\bin\Release\net48\TopNotch.Tests.exe --shots C:\some\folder
+---
 
-The last command opens the real window with sample data, checks every alert, and saves pictures.
+## Download
+
+1. Download **[TopNotch-Setup.exe](https://github.com/Nitishroy-7033/TopNotch/raw/main/website/public/TopNotch-Setup.exe)** (222 KB).
+2. Open it and choose **Yes**.
+3. Move your mouse to the top middle of the screen.
+
+No administrator permission is needed. TopNotch appears in your Start menu.
+Opening a newer setup file updates the app and keeps your settings.
+To remove it, go to **Windows Settings > Apps** and uninstall TopNotch.
+
+> Windows SmartScreen may warn you because the file is not signed. Choose **More info > Run anyway**.
+
+---
+
+## Showcase
+
+When you aren't using it, the notch is a small pill with a friendly robot:
+
+<p align="center"><img src="docs/screenshots/small.png" width="360" alt="Closed notch"></p>
+
+Hover over it to open it.
+
+| | |
+|:---:|:---:|
+| **AI sessions**: see which coding agent needs you | **Music**: control what's playing |
+| <img src="docs/screenshots/open-Ai.png" alt="AI sessions"> | <img src="docs/screenshots/open-Music.png" alt="Music"> |
+| **Timer and focus**: 25/5 rounds, quiet alerts | **Clipboard**: recent copies, in memory only |
+| <img src="docs/screenshots/open-Timer.png" alt="Timer"> | <img src="docs/screenshots/open-Clipboard.png" alt="Clipboard"> |
+| **File tray**: drop files in, drag them out | **Git**: branch and changes for your projects |
+| <img src="docs/screenshots/open-Tray.png" alt="File tray"> | <img src="docs/screenshots/open-Git.png" alt="Git"> |
+| **Controls**: mic, Wi-Fi, Bluetooth, keep awake | **Calls**: mic and camera state in calls |
+| <img src="docs/screenshots/open-Controls.png" alt="Controls"> | <img src="docs/screenshots/open-Calls.png" alt="Calls"> |
+| **Alerts**: short messages from the notch | **Settings**: every change applies at once |
+| <img src="docs/screenshots/alert.png" alt="Alert"> | <img src="docs/screenshots/open-Settings.png" alt="Settings"> |
+
+---
+
+## Features
+
+- **Hover to open.** Switch sections with the icons, by dragging sideways, or with the mouse wheel.
+- **Home widgets.** Choose up to three with the pencil.
+- **AI sessions.** Claude Code, GitHub Copilot, Codex and more. Click one to jump to its window.
+- **Git.** Branch and changed files for the projects your AI sessions work in. Read only.
+- **Local servers.** See your dev servers, then open or stop them.
+- **File tray.** Keeps only file paths. Your files stay where they are.
+- **Focus mode.** Four rounds of 25 minutes with 5-minute breaks by default. Other alerts wait until the break.
+- **Quick controls.** Mute every microphone, keep awake, Wi-Fi, Bluetooth, volume, brightness, lock and screen off.
+- **Make it yours:**
+  - **Look:** theme, accent color, size, clear background, robot color, clock and date.
+  - **Place:** top, bottom, left or right edge, or any corner. Pick the screen, how round the corners are, and which corners.
+  - **Behavior:** open on hover or click, auto-hide, and full-screen apps (thin line, hide, or keep showing).
+  - **Start with Windows.**
 
 ## Privacy
 
-- Clipboard history stays in memory, up to 50 items, and is gone when the app closes.
-- AI session files are only read. Prompts and replies are not shown or kept.
-- The app makes no network calls. The Wi-Fi switch only turns the adapter on or off.
+- **No network calls.** The app never connects to the internet.
+- **Clipboard history stays in memory** (up to 50 items) and is gone when the app closes. Items that password managers mark as private are skipped.
+- **AI session files are only read.** Prompts and replies are never shown or kept.
+- Your settings stay on your PC.
 
-## Showcase page and download
+## Need help?
 
-The website is a React app in `website\` (Vite, Framer Motion and Lenis for smooth scrolling). Start it with `npm install` once, then `npm start` inside `website\`. It opens at http://localhost:5173.
-After each new build, run `package.ps1` to refresh the download, its version, size and checksum.
-The download is one file, `TopNotch-Setup.exe`. It is the app itself: with "setup" in its file name it installs to
-`%LOCALAPPDATA%\Programs\TopNotch`, adds a Start menu shortcut and an entry in Windows Settings, Apps. It needs no
-administrator permission. Opening a newer one updates the app and keeps the settings. `TopNotch.exe` still runs from any folder.
-To put it online, run `npm run build` inside `website\` and upload everything in `website\dist\` to any web host.
-The old plain HTML pages are kept in `website-old\` as a backup.
+Found a problem or have an idea? [Open an issue](https://github.com/Nitishroy-7033/TopNotch/issues).
