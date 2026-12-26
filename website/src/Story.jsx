@@ -90,7 +90,7 @@ export default function Story({ d }) {
             Always there, at the top of your screen.
           </motion.p>
           <motion.div className="row2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.3 }}>
-            <motion.a className="pill" href="TopNotch-Setup.exe" download whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download</motion.a>
+            <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Setup.exe" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download</motion.a>
             <a className="link" href="#more">See what it does</a>
           </motion.div>
         </motion.div>

@@ -160,7 +160,7 @@ export function Download() {
       </motion.span>
       <motion.h2 {...rise()}>Get TopNotch.</motion.h2>
       <motion.p {...rise(0.08)}>Windows 11. <span className="size">{release.size}</span>. One file, no admin needed.</motion.p>
-      <motion.a className="pill" href="TopNotch-Setup.exe" download {...rise(0.16)} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download</motion.a>
+      <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Setup.exe" {...rise(0.16)} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download</motion.a>
       <motion.div className="qa" {...rise(0.2)}>
         <details><summary>How do I install it?</summary><p>Open the downloaded file and choose Yes. The notch appears at the top middle of your screen. Move the mouse there to open it. No administrator permission is needed.</p></details>
         <details><summary>Windows shows a warning. Why?</summary><p>The app has no paid certificate. If you trust where you got it, choose More info, then Run anyway. SHA-256 of the file: <code>{release.sha256}</code></p></details>
