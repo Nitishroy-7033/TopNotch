@@ -1,0 +1,125 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:shell="using:TopNotch.Shell">
+  <!-- Colors come from Shell/Themes.cs, so use DynamicResource for every color. -->
+  <SolidColorBrush x:Key="Eyes" Color="White"/>
+
+  <!-- Flat: base for every clickable thing. -->
+  <ControlTheme x:Key="Flat" TargetType="Button">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="B" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+  <ControlTheme x:Key="Ctl" TargetType="Button" BasedOn="{StaticResource Flat}">
+    <Setter Property="Width" Value="36"/>
+    <Setter Property="Height" Value="36"/>
+    <Setter Property="CornerRadius" Value="18"/>
+    <Style Selector="^:pointerover /template/ Border#B"><Setter Property="Background" Value="{DynamicResource Raise2}"/></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="CtlMain" TargetType="Button" BasedOn="{StaticResource Flat}">
+    <Setter Property="Width" Value="36"/>
+    <Setter Property="Height" Value="36"/>
+    <Setter Property="CornerRadius" Value="18"/>
+    <Setter Property="Background" Value="{DynamicResource Main}"/>
+    <Setter Property="Foreground" Value="{DynamicResource OnMain}"/>
+    <Style Selector="^:pointerover"><Setter Property="Opacity" Value="0.85"/></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4"/></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="Pill" TargetType="Button" BasedOn="{StaticResource Flat}">
+    <Setter Property="Background" Value="{DynamicResource Raise2}"/>
+    <Setter Property="Padding" Value="12,6"/>
+    <Setter Property="CornerRadius" Value="14"/>
+    <Style Selector="^:pointerover"><Setter Property="Opacity" Value="0.8"/></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="Row" TargetType="Button" BasedOn="{StaticResource Flat}">
+    <Setter Property="Padding" Value="10,7"/>
+    <Setter Property="CornerRadius" Value="10"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Style Selector="^:pointerover /template/ Border#B"><Setter Property="Background" Value="{DynamicResource Raise}"/></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="Tile" TargetType="Button" BasedOn="{StaticResource Flat}">
+    <Setter Property="Background" Value="{DynamicResource Raise}"/>
+    <Setter Property="Margin" Value="3,0"/>
+    <Setter Property="CornerRadius" Value="14"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Style Selector="^:pointerover"><Setter Property="Opacity" Value="0.8"/></Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5"/></Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Tab" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{DynamicResource Dim}"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Height" Value="30"/>
+    <Setter Property="MinWidth" Value="34"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="GroupName" Value="Tabs"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" CornerRadius="15" Padding="9,0">
+          <Grid>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <shell:IconView Data="{TemplateBinding Tag}" Size="16" VerticalAlignment="Center"/>
+              <TextBlock Name="L" Margin="7,0,0,0" VerticalAlignment="Center" IsVisible="{TemplateBinding IsChecked}" Text="{TemplateBinding Content}"/>
+            </StackPanel>
+            <Ellipse Width="7" Height="7" Fill="{DynamicResource Need}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,-4,0" IsVisible="{TemplateBinding shell:Tabs.HasBadge}"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource Text}"/></Style>
+    <Style Selector="^:checked">
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Background" Value="{DynamicResource Raise2}"/>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="Switch" TargetType="CheckBox">
+    <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Background="Transparent">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,7"/>
+          <Border Name="T" Width="34" Height="18" CornerRadius="9" Background="{DynamicResource Line}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0">
+            <Ellipse Name="K" Width="12" Height="12" Fill="White" HorizontalAlignment="Left" Margin="3,0"/>
+          </Border>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:checked /template/ Border#T"><Setter Property="Background" Value="{DynamicResource Accent}"/></Style>
+    <Style Selector="^:checked /template/ Ellipse#K">
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+      <Setter Property="Fill" Value="{DynamicResource On}"/>
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+    <Setter Property="Width" Value="6"/>
+    <Setter Property="MinWidth" Value="6"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}">
+          <Track Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}"
+                 Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}">
+            <Thumb MinHeight="16"><Thumb.Template><ControlTemplate><Border Background="{DynamicResource Line}" CornerRadius="3"/></ControlTemplate></Thumb.Template></Thumb>
+          </Track>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

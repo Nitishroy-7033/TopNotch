@@ -1,0 +1,34 @@
+name: Linux download
+
+# Push a tag such as linux-v1.1.0 to build the Linux app and add it to release v1.1.0.
+on:
+  push:
+    tags: ['linux-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish linux/TopNotch.Linux -c Release -r linux-x64 --self-contained -o linux/app -nologo
+      - run: bash linux/package.sh
+      - name: Install it and check that the notch appears
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq ./linux/TopNotch-Linux.deb xvfb x11-utils
+          Xvfb :9 -screen 0 1280x800x24 &
+          export DISPLAY=:9
+          sleep 2
+          topnotch & app=$!
+          sleep 8
+          xwininfo -name TopNotch | grep IsViewable
+          kill $app
+      - run: gh release upload "${GITHUB_REF_NAME#linux-}" linux/TopNotch-Linux.deb --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

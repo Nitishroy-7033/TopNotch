@@ -1,0 +1,40 @@
+<UserControl x:Class="TopNotch.Robot.RobotView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="64" Height="72">
+  <!-- One drawing in a 64 x 72 space, the same coordinates as design/mock.html. -->
+  <Canvas>
+    <Canvas Name="All" Width="64" Height="72" RenderTransformOrigin="50%,90%">
+      <Canvas Name="Body">
+        <Rectangle Name="LegLShape" Canvas.Left="24" Canvas.Top="56" Width="6" Height="12" RadiusX="3" RadiusY="3" Fill="{DynamicResource RobotLimb}" RenderTransformOrigin="50%,0%"/>
+        <Rectangle Name="LegRShape" Canvas.Left="34" Canvas.Top="56" Width="6" Height="12" RadiusX="3" RadiusY="3" Fill="{DynamicResource RobotLimb}" RenderTransformOrigin="50%,0%"/>
+        <Rectangle Name="ArmLShape" Canvas.Left="14" Canvas.Top="43" Width="6" Height="14" RadiusX="3" RadiusY="3" Fill="{DynamicResource RobotLimb}" RenderTransformOrigin="50%,12%"/>
+        <Rectangle Name="ArmRShape" Canvas.Left="44" Canvas.Top="43" Width="6" Height="14" RadiusX="3" RadiusY="3" Fill="{DynamicResource RobotLimb}" RenderTransformOrigin="50%,12%"/>
+        <Rectangle Canvas.Left="21" Canvas.Top="42" Width="22" Height="18" RadiusX="8" RadiusY="8" Fill="{DynamicResource RobotShell}"/>
+        <Ellipse Canvas.Left="29.5" Canvas.Top="47.5" Width="5" Height="5" Fill="{DynamicResource RobotLight}"/>
+      </Canvas>
+      <Canvas Name="Head" Width="64" Height="42" RenderTransformOrigin="50%,80%">
+        <Canvas Name="Shell">
+          <Rectangle Canvas.Left="30.8" Canvas.Top="3" Width="2.4" Height="8" Fill="{DynamicResource RobotLimb}"/>
+          <Ellipse Canvas.Left="29" Width="6" Height="6" Fill="#FFB84D"/>
+          <Rectangle Canvas.Left="11" Canvas.Top="9" Width="42" Height="32" RadiusX="14" RadiusY="14" Fill="{DynamicResource RobotShell}"/>
+          <Rectangle Canvas.Left="16" Canvas.Top="14" Width="32" Height="22" RadiusX="10" RadiusY="10" Fill="#08080A"/>
+        </Canvas>
+        <Canvas Name="Phones" IsVisible="False">
+          <Path Data="M10,24 C10,2 54,2 54,24" Stroke="#5FD38A" StrokeThickness="3"/>
+          <Rectangle Canvas.Left="6" Canvas.Top="18" Width="7" Height="14" RadiusX="3.5" RadiusY="3.5" Fill="#5FD38A"/>
+          <Rectangle Canvas.Left="51" Canvas.Top="18" Width="7" Height="14" RadiusX="3.5" RadiusY="3.5" Fill="#5FD38A"/>
+        </Canvas>
+        <Canvas Name="Face">
+          <Canvas Name="Eyes" RenderTransformOrigin="0,25">
+            <Rectangle Name="EyeL" Canvas.Left="22.5" Canvas.Top="19.5" Width="6.5" Height="11" RadiusX="3.25" RadiusY="3.25" Fill="{DynamicResource Eyes}"/>
+            <Rectangle Name="EyeR" Canvas.Left="35" Canvas.Top="19.5" Width="6.5" Height="11" RadiusX="3.25" RadiusY="3.25" Fill="{DynamicResource Eyes}"/>
+          </Canvas>
+          <Path Name="Smile" IsVisible="False" Data="M22,27 Q25.7,21 29.4,27 M34.6,27 Q38.3,21 42,27" Stroke="{DynamicResource Eyes}" StrokeThickness="3" StrokeLineCap="Round"/>
+        </Canvas>
+      </Canvas>
+    </Canvas>
+    <Ellipse Name="Ball" IsVisible="False" Canvas.Left="53" Canvas.Top="40" Width="8" Height="8" Fill="#FFB84D"/>
+    <TextBlock Name="Zz" IsVisible="False" Canvas.Left="52" Text="z" FontWeight="Bold" FontSize="11" Foreground="{DynamicResource Accent}"/>
+  </Canvas>
+</UserControl>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TopNotch</RootNamespace>
+    <AssemblyName>topnotch</AssemblyName>
+    <Version>1.1.0</Version>
+    <DebugType>none</DebugType>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <TieredCompilation>false</TieredCompilation>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.94.1" />
+  </ItemGroup>
+  <!-- The parts that are the same on Windows and Linux. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\TopNotch\Services\Alerts.cs;..\..\src\TopNotch\Services\FocusService.cs;..\..\src\TopNotch\Services\TimerService.cs;..\..\src\TopNotch\Services\TrayService.cs;..\..\src\TopNotch\Services\GitService.cs;..\..\src\TopNotch\Services\ControlService.cs;..\..\src\TopNotch\Services\Settings.cs;..\..\src\TopNotch\Services\Ai\*.cs" LinkBase="Shared" />
+  </ItemGroup>
+</Project>

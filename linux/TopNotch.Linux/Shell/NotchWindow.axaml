@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:robot="using:TopNotch.Robot" xmlns:shell="using:TopNotch.Shell" x:Class="TopNotch.Shell.NotchWindow"
+        Title="TopNotch" Width="720" Height="240" CanResize="False" WindowDecorations="None" Background="Transparent"
+        TransparencyLevelHint="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        WindowStartupLocation="Manual" FontSize="13" Foreground="{DynamicResource Text}">
+  <!-- The window never changes size. Only Notch does. X11 lets clicks beside it through to the app below. -->
+  <LayoutTransformControl Name="Scaler" HorizontalAlignment="Center" VerticalAlignment="Top">
+    <Grid Name="Notch" Background="Transparent" DragDrop.AllowDrop="True" Width="248" Height="34">
+      <shell:Backdrop x:Name="Back"/>
+      <Grid ClipToBounds="True">
+        <Button Name="Small" Theme="{StaticResource Flat}" VerticalAlignment="Center" HorizontalAlignment="Center" AutomationProperties.Name="Open notch" Click="OnSmallClick">
+          <Grid Width="248" Height="34" ClipToBounds="True">
+            <Canvas><Canvas Name="BotBox" RenderTransformOrigin="32,25"><robot:RobotView x:Name="SmallBot"/></Canvas></Canvas>
+            <TextBlock Name="Time" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,14,0">
+              <shell:IconView x:Name="MutedMic" Size="14" Foreground="{DynamicResource Bad}" Margin="0,0,6,0" IsVisible="False" VerticalAlignment="Center" AutomationProperties.Name="Microphone is muted"/>
+              <TextBlock Name="SmallTimer" Foreground="{DynamicResource Dim}" VerticalAlignment="Center"/>
+              <Ellipse Name="AiDot" Width="8" Height="8" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+        </Button>
+        <Button Name="Toast" Theme="{StaticResource Flat}" IsVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center" Click="OnToastClick">
+          <Grid Width="430" Height="58" ColumnDefinitions="Auto,*,Auto">
+            <Viewbox Name="ToastBotBox" Height="48" Margin="18,0,12,0"><robot:RobotView x:Name="ToastBot"/></Viewbox>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Name="ToastTitle" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+              <TextBlock Name="ToastText" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Dim}"/>
+            </StackPanel>
+            <shell:IconView x:Name="ToastArrow" Grid.Column="2" Foreground="{DynamicResource Dim}" Margin="12,0,18,0" VerticalAlignment="Center"/>
+          </Grid>
+        </Button>
+        <Grid Name="Panel" Width="680" Height="226" IsVisible="False" Background="Transparent">
+          <Grid Margin="12,8,12,12" RowDefinitions="32,*">
+            <DockPanel LastChildFill="False" Background="Transparent">
+              <StackPanel Name="TabList" Orientation="Horizontal"/>
+              <RadioButton Name="GearTab" Theme="{StaticResource Tab}" DockPanel.Dock="Right" VerticalAlignment="Top"/>
+              <Button Name="TabBotButton" Theme="{StaticResource Flat}" DockPanel.Dock="Right" Width="50" ToolTip.Tip="Play with the robot" AutomationProperties.Name="Play with the robot" Click="OnTabBotClick">
+                <Canvas Width="37" Height="31" ClipToBounds="True">
+                  <robot:RobotView x:Name="TabBot" RenderTransformOrigin="0,0" RenderTransform="matrix(0.66,0,0,0.66,-2.64,0.66)"/>
+                </Canvas>
+              </Button>
+            </DockPanel>
+            <Grid Name="Viewport" Grid.Row="1" Margin="0,8,0,0" ClipToBounds="True" Background="Transparent">
+              <Canvas><StackPanel Name="Track" Orientation="Horizontal"/></Canvas>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+  </LayoutTransformControl>
+</Window>
