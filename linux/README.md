@@ -32,7 +32,7 @@ On Windows or Linux with the .NET 10 SDK:
 
 This makes `linux/app`, which needs no .NET on the Linux computer. On Ubuntu, `bash linux/package.sh` then makes `TopNotch-Linux.deb`.
 
-To publish, push a tag such as `linux-v1.1.0`. The workflow `linux.yml` builds the package, checks that it starts and adds it to release `v1.1.0`.
+To publish, push a tag such as `linux-v1.1.0`. The workflow `linux.yml` builds the package, checks that it starts and adds it to release `v1.1.0`. Then put the new size and SHA-256 in `website/src/release-linux.json`.
 
 ## How it works
 

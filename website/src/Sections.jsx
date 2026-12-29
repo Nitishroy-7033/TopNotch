@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ALERTS, LOOKS, SAY, START, TABS, cap, clock, colors } from './data'
 import { Bot, Icon, Paper } from './parts'
 import release from './release.json'
+import linux from './release-linux.json'
 
 const ease = [0.2, 0.8, 0.2, 1]
 // Each block rises in once when it scrolls into view.
@@ -159,12 +160,16 @@ export function Download() {
         <motion.span style={{ display: 'block' }} animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}><img src="logo.svg" width="150" height="150" alt="" /></motion.span>
       </motion.span>
       <motion.h2 {...rise()}>Get TopNotch.</motion.h2>
-      <motion.p {...rise(0.08)}>Windows 11. <span className="size">{release.size}</span>. One file, no admin needed.</motion.p>
-      <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Setup.exe" {...rise(0.16)} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download</motion.a>
+      <motion.p {...rise(0.08)}>Windows 11, <span className="size">{release.size}</span>. Ubuntu with GNOME, <span className="size">{linux.size}</span>.</motion.p>
+      <motion.div className="get" {...rise(0.16)}>
+        <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Setup.exe" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download for Windows</motion.a>
+        <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Linux.deb" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download for Ubuntu</motion.a>
+      </motion.div>
       <motion.div className="qa" {...rise(0.2)}>
-        <details><summary>How do I install it?</summary><p>Open the downloaded file and choose Yes. The notch appears at the top middle of your screen. Move the mouse there to open it. No administrator permission is needed.</p></details>
+        <details><summary>How do I install it on Windows?</summary><p>Open the downloaded file and choose Yes. The notch appears at the top middle of your screen. Move the mouse there to open it. No administrator permission is needed.</p></details>
+        <details><summary>How do I install it on Ubuntu?</summary><p>Open a terminal in the download folder and run <code>sudo apt install ./TopNotch-Linux.deb</code>. Then start TopNotch from the app list. It needs Ubuntu 22.04 or newer with GNOME on a 64-bit Intel or AMD computer. SHA-256 of the file: <code>{linux.sha256}</code></p></details>
         <details><summary>Windows shows a warning. Why?</summary><p>The app has no paid certificate. If you trust where you got it, choose More info, then Run anyway. SHA-256 of the file: <code>{release.sha256}</code></p></details>
-        <details><summary>How do I update or remove it?</summary><p>To update, download it again and open it. Your settings are kept. To remove it, open Windows Settings, Apps, Installed apps, and uninstall TopNotch.</p></details>
+        <details><summary>How do I update or remove it?</summary><p>To update, download it again and open it. Your settings are kept. To remove it, open Windows Settings, Apps, Installed apps, and uninstall TopNotch. On Ubuntu, run <code>sudo apt remove topnotch</code>.</p></details>
       </motion.div>
     </section>
   )

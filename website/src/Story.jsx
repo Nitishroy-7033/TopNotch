@@ -84,13 +84,14 @@ export default function Story({ d }) {
       <div id="pin">
         <motion.div id="hero" ref={hero} style={{ opacity: heroOpacity, y: heroY }}>
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}>
-            A little robot for Windows.
+            A little robot for your screen.
           </motion.h1>
           <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: [0.2, 0.8, 0.2, 1] }}>
-            Always there, at the top of your screen.
+            Always there, at the top. For Windows and Ubuntu.
           </motion.p>
           <motion.div className="row2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.3 }}>
-            <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Setup.exe" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download</motion.a>
+            <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Setup.exe" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download for Windows</motion.a>
+            <motion.a className="pill" href="https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Linux.deb" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}>Download for Ubuntu</motion.a>
             <a className="link" href="#more">See what it does</a>
           </motion.div>
         </motion.div>
