@@ -39,6 +39,14 @@ To remove it, go to **Windows Settings > Apps** and uninstall TopNotch.
 
 ### Ubuntu
 
+Download and install with one command:
+
+```bash
+wget -O /tmp/TopNotch-Linux.deb https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Linux.deb && sudo apt install /tmp/TopNotch-Linux.deb
+```
+
+Or by hand:
+
 1. Download **[TopNotch-Linux.deb](https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Linux.deb)**.
 2. In the download folder, run `sudo apt install ./TopNotch-Linux.deb`.
 3. Start **TopNotch** from the app list.

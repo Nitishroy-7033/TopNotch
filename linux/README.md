@@ -4,7 +4,11 @@ The TopNotch notch for Ubuntu with GNOME, built with Avalonia. It has the same s
 
 ## Install
 
-Download [TopNotch-Linux.deb](https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Linux.deb), then in the download folder:
+```bash
+wget -O /tmp/TopNotch-Linux.deb https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Linux.deb && sudo apt install /tmp/TopNotch-Linux.deb
+```
+
+Or download [TopNotch-Linux.deb](https://github.com/Nitishroy-7033/TopNotch/releases/latest/download/TopNotch-Linux.deb), then in the download folder:
 
 ```bash
 sudo apt install ./TopNotch-Linux.deb
